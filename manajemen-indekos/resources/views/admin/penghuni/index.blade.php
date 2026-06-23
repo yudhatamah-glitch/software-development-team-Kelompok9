@@ -34,7 +34,7 @@
                     <th>Nama</th>
                     <th class="center">Kamar</th>
                     <th>No HP</th>
-                    <th class="center">Aksi</th>
+                    <th class="center"; justify-content:left;>Aksi</th>
                 </tr>
             </thead>
             <tbody id="tabelBody">
