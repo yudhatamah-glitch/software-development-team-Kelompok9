@@ -11,8 +11,8 @@ class Barang extends Model
     protected $fillable = [
         'kamar_id',
         'nama_barang',
-        'jumlah',
-        'kondisi',
+        'lokasi',
+        'foto_barang',
         'keterangan'
     ];
 
@@ -20,5 +20,10 @@ class Barang extends Model
     public function kamar()
     {
         return $this->belongsTo(Kamar::class);
+    }
+
+    public function laporanBarang()
+    {
+        return $this->hasMany(LaporanBarang::class);
     }
 }

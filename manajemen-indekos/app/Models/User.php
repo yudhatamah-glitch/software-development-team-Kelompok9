@@ -6,6 +6,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 
+use App\Models\Kamar;
+
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
@@ -31,7 +33,7 @@ class User extends Authenticatable
     // 🔗 RELASI KE PENGHUNI
     public function penghuni()
     {
-        return $this->belongsTo(Penghuni::class);
+        return $this->belongsTo(Penghuni::class, 'penghuni_id');
     }
 
     // 🔥 HELPER ROLE
@@ -44,4 +46,6 @@ class User extends Authenticatable
     {
         return $this->role === 'penghuni';
     }
+
+
 }

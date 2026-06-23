@@ -15,9 +15,11 @@ class KamarController extends Controller
 {
     public function index()
     {
-        $kamar = Kamar::all();
+        $kamars = Kamar::with('fotos')
+            ->orderBy('nomor_kamar')
+            ->get();
 
-        return view('admin.kamar.index', compact('kamar'));
+        return view('admin.kamar.index', compact('kamars'));
     }
 
     public function create()
@@ -66,7 +68,7 @@ class KamarController extends Controller
             }
         }
 
-        return redirect('/kamar');
+        return redirect()->route('admin.kamar.index');
     }
 
     public function edit($id)
@@ -153,7 +155,7 @@ class KamarController extends Controller
             }
         }
 
-        return redirect('/kamar');
+        return redirect()->route('admin.kamar.index');
     }
 
     public function destroy($id)
@@ -176,7 +178,7 @@ class KamarController extends Controller
 
         $kamar->delete();
 
-        return redirect('/kamar');
+       return redirect()->route('admin.kamar.index');
     }
 
     public function hapusFoto($id)

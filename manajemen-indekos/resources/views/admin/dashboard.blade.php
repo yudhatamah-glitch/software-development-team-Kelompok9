@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('content')
 
@@ -186,12 +186,22 @@
             <div class="stat-card">
                 <div class="icon-wrap" style="background:#eff6ff;">
                     <svg fill="none" stroke="#3b82f6" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-5-4M9 20H4v-2a4 4 0 015-4m4-4a4 4 0 110-8 4 4 0 010 8z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a4 4 0 00-5-4M9 20H4v-2a4 4 0 015-4m4-4a4 4 0 110-8 4 4 0 010 8z"/>
                     </svg>
                 </div>
-                <p style="font-size:13px;color:#6b7280;font-weight:500;margin-bottom:6px;">Penghuni</p>
-                <p style="font-size:36px;font-weight:700;color:#3b82f6;line-height:1;">{{ $penghuni ?? 5 }}</p>
-                <p style="font-size:12px;color:#9ca3af;margin-top:6px;">Penghuni aktif saat ini</p>
+
+                <p style="font-size:13px;color:#6b7280;font-weight:500;margin-bottom:6px;">
+                    Penghuni
+                </p>
+
+                <p style="font-size:36px;font-weight:700;color:#3b82f6;line-height:1;">
+                    {{ $penghuni }}
+                </p>
+
+                <p style="font-size:12px;color:#9ca3af;margin-top:6px;">
+                    Penghuni aktif saat ini
+                </p>
             </div>
 
             {{-- Belum Lunas --}}

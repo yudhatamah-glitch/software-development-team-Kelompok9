@@ -30,4 +30,9 @@ class Penghuni extends Model
     {
         return $this->hasOne(User::class);
     }
+
+    public function laporanBarang()
+    {
+        return $this->hasMany(LaporanBarang::class);
+    }
 }
