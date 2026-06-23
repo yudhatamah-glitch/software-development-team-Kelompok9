@@ -133,7 +133,7 @@
                 <span style="font-size:18px;">🏠</span>
                 <div>
                     <p style="font-size:11px;color:#9ca3af;line-height:1;">Kamar tersedia</p>
-                    <p style="font-size:15px;font-weight:700;color:#1e1b4b;">3 Unit</p>
+                    <p style="font-size:15px;font-weight:700;color:#1e1b4b;"> {{ $jumlahKamarTersedia }} Unit</p>
                 </div>
             </div>
             <div class="glass" style="padding:10px 18px;border-radius:12px;display:flex;align-items:center;gap:8px;">
@@ -147,205 +147,74 @@
                 <span style="font-size:18px;">👥</span>
                 <div>
                     <p style="font-size:11px;color:#9ca3af;line-height:1;">Penghuni aktif</p>
-                    <p style="font-size:15px;font-weight:700;color:#1e1b4b;">12 Orang</p>
+                    <p style="font-size:15px;font-weight:700;color:#1e1b4b;"> {{ $jumlahPenghuni }} Orang </p>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Kamar Cards --}}
-    <h3 style="font-size:17px;font-weight:700;color:#374151;margin-bottom:16px;padding-left:2px;">Kamar Tersedia</h3>
-    <div class="grid md:grid-cols-3 gap-5">
+    <h3 style="font-size:17px;font-weight:700;color:#374151;margin-bottom:16px;text-align:center;">
 
-        {{-- Kamar 1 --}}
-        <div class="kamar-card">
-            <div style="position:relative;">
-                <img src="{{ asset('images/kamar1.jpg') }}" class="w-full h-44 object-cover">
-                <div style="position:absolute;top:10px;left:10px;">
-                    <span class="badge" style="background:rgba(99,102,241,0.85);color:white;">Populer</span>
-                </div>
-                <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
-            </div>
-            <div style="padding:16px;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                    <div>
-                        <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar A1</h3>
-                        <p style="font-size:12px;color:#9ca3af;">Nyaman &amp; strategis</p>
-                    </div>
-                    <p style="font-size:16px;font-weight:800;color:#6366f1;">Rp 350rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                    <span class="facility-tag">📶 WiFi</span>
-                    <span class="facility-tag">🚿 KM Dalam</span>
-                    <span class="facility-tag">❄️ AC</span>
-                </div>
-                <button class="btn-booking" style="background:linear-gradient(135deg,#6366f1,#818cf8);color:white;">
-                    Booking Sekarang
-                </button>
-            </div>
-        </div>
+        @if($kamar->count())
+            Kamar Tersedia
+        @else
+            Maaf, Anda terlambat memesan kamar
+        @endif
 
-        {{-- Kamar 2 --}}
-        <div class="kamar-card">
-            <div style="position:relative;">
-                <img src="{{ asset('images/kamar2.jpg') }}" class="w-full h-44 object-cover">
-                <div style="position:absolute;top:10px;left:10px;">
-                    <span class="badge" style="background:rgba(16,185,129,0.85);color:white;">Tersedia</span>
-                </div>
-                <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
-            </div>
-            <div style="padding:16px;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                    <div>
-                        <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar A2</h3>
-                        <p style="font-size:12px;color:#9ca3af;">Minimalis &amp; bersih</p>
-                    </div>
-                    <p style="font-size:16px;font-weight:800;color:#10b981;">Rp 500rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                    <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">📶 WiFi</span>
-                    <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">🌀 Kipas</span>
-                    <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">🗄️ Lemari</span>
-                </div>
-                <button class="btn-booking" style="background:linear-gradient(135deg,#10b981,#34d399);color:white;">
-                    Booking Sekarang
-                </button>
+    </h3>
+
+    <div class="grid gap-5 justify-center"
+     style="grid-template-columns:repeat(auto-fit,minmax(320px,320px));">
+
+    @foreach($kamar as $item)
+    <div class="kamar-card">
+        <div style="position:relative;">
+
+            @if($item->fotos->count())
+                <img src="{{ asset('storage/'.$item->fotos->first()->foto) }}"
+                    class="w-full h-44 object-cover">
+            @else
+                <img src="{{ asset('images/no-image.jpg') }}"
+                    class="w-full h-44 object-cover">
+            @endif
+
+            <div style="position:absolute;top:10px;left:10px;">
+                <span class="badge"
+                    style="background:rgba(16,185,129,0.85);color:white;">
+                    Tersedia
+                </span>
             </div>
         </div>
 
-        {{-- Kamar 3 --}}
-        <div class="kamar-card">
-            <div style="position:relative;">
-                <img src="{{ asset('images/kamar3.jpg') }}" class="w-full h-44 object-cover">
-                <div style="position:absolute;top:10px;left:10px;">
-                    <span class="badge" style="background:rgba(245,158,11,0.85);color:white;">Premium</span>
-                </div>
-                <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
-            </div>
-            <div style="padding:16px;">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                    <div>
-                        <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar A3</h3>
-                        <p style="font-size:12px;color:#9ca3af;">Premium &amp; luas</p>
-                    </div>
-                    <p style="font-size:16px;font-weight:800;color:#f59e0b;">Rp 750rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                    <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">📶 WiFi</span>
-                    <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">❄️ AC</span>
-                    <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">📺 TV + Kulkas</span>
-                </div>
-                <button class="btn-booking" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:white;">
-                    Booking Sekarang
-                </button>
-            </div>
-        </div>
+        <div style="padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
 
-    </div>
+                <div>
+                    <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">
+                        Kamar {{ $item->nomor_kamar }}
+                    </h3>
 
-    {{-- Tombol lebih banyak --}}
-    <div style="text-align:center;margin-top:18px;">
-        <button onclick="toggleKamarLain()" id="btnLebihBanyak"
-            style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:600;color:#6366f1;padding:6px 14px;border-radius:20px;transition:background 0.2s;"
-            onmouseover="this.style.background='rgba(99,102,241,0.08)'"
-            onmouseout="this.style.background='none'">
-            <span id="btnLebihBanyakText">Lebih banyak</span>
-            <svg id="btnChevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="15" height="15" style="transition:transform 0.3s;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-            </svg>
-        </button>
-    </div>
-
-    {{-- Kamar tambahan (tersembunyi) --}}
-    <div id="kamarTambahan" style="overflow:hidden;max-height:0;transition:max-height 0.5s ease, opacity 0.4s ease;opacity:0;">
-        <div class="grid md:grid-cols-3 gap-5" style="margin-top:20px;">
-
-            {{-- Kamar B1 --}}
-            <div class="kamar-card">
-                <div style="position:relative;">
-                    <img src="{{ asset('images/kamar1.jpg') }}" class="w-full h-44 object-cover">
-                    <div style="position:absolute;top:10px;left:10px;">
-                        <span class="badge" style="background:rgba(99,102,241,0.85);color:white;">Tersedia</span>
-                    </div>
-                    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
+                    <p style="font-size:12px;color:#9ca3af;">
+                        {{ $item->deskripsi }}
+                    </p>
                 </div>
-                <div style="padding:16px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                        <div>
-                            <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar B1</h3>
-                            <p style="font-size:12px;color:#9ca3af;">Tenang &amp; sejuk</p>
-                        </div>
-                        <p style="font-size:16px;font-weight:800;color:#6366f1;">Rp 400rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                        <span class="facility-tag">📶 WiFi</span>
-                        <span class="facility-tag">🚿 KM Dalam</span>
-                        <span class="facility-tag">🌀 Kipas</span>
-                    </div>
-                    <button class="btn-booking" style="background:linear-gradient(135deg,#6366f1,#818cf8);color:white;">
-                        Booking Sekarang
-                    </button>
-                </div>
+
+                <p style="font-size:16px;font-weight:800;color:#10b981;">
+                    Rp {{ number_format($item->harga,0,',','.') }}
+                    <span style="font-size:11px;font-weight:500;color:#9ca3af;">
+                        /bln
+                    </span>
+                </p>
+
             </div>
 
-            {{-- Kamar B2 --}}
-            <div class="kamar-card">
-                <div style="position:relative;">
-                    <img src="{{ asset('images/kamar2.jpg') }}" class="w-full h-44 object-cover">
-                    <div style="position:absolute;top:10px;left:10px;">
-                        <span class="badge" style="background:rgba(16,185,129,0.85);color:white;">Tersedia</span>
-                    </div>
-                    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
-                </div>
-                <div style="padding:16px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                        <div>
-                            <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar B2</h3>
-                            <p style="font-size:12px;color:#9ca3af;">Luas &amp; nyaman</p>
-                        </div>
-                        <p style="font-size:16px;font-weight:800;color:#10b981;">Rp 450rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                        <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">📶 WiFi</span>
-                        <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">🗄️ Lemari</span>
-                        <span class="facility-tag" style="background:rgba(16,185,129,0.08);color:#059669;">🪑 Meja Belajar</span>
-                    </div>
-                    <button class="btn-booking" style="background:linear-gradient(135deg,#10b981,#34d399);color:white;">
-                        Booking Sekarang
-                    </button>
-                </div>
-            </div>
-
-            {{-- Kamar B3 --}}
-            <div class="kamar-card">
-                <div style="position:relative;">
-                    <img src="{{ asset('images/kamar3.jpg') }}" class="w-full h-44 object-cover">
-                    <div style="position:absolute;top:10px;left:10px;">
-                        <span class="badge" style="background:rgba(245,158,11,0.85);color:white;">Baru</span>
-                    </div>
-                    <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);"></div>
-                </div>
-                <div style="padding:16px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-                        <div>
-                            <h3 style="font-size:16px;font-weight:700;color:#1e1b4b;">Kamar B3</h3>
-                            <p style="font-size:12px;color:#9ca3af;">Eksklusif &amp; modern</p>
-                        </div>
-                        <p style="font-size:16px;font-weight:800;color:#f59e0b;">Rp 650rb<span style="font-size:11px;font-weight:500;color:#9ca3af;">/bln</span></p>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;">
-                        <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">📶 WiFi</span>
-                        <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">❄️ AC</span>
-                        <span class="facility-tag" style="background:rgba(245,158,11,0.08);color:#d97706;">🛁 KM Pribadi</span>
-                    </div>
-                    <button class="btn-booking" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:white;">
-                        Booking Sekarang
-                    </button>
-                </div>
-            </div>
-
+            <button class="btn-booking"
+                    style="background:linear-gradient(135deg,#10b981,#34d399);color:white;">
+                Booking Sekarang
+            </button>
         </div>
     </div>
+    @endforeach
 
 </div>
 

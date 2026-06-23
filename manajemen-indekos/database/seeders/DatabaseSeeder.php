@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Kamar;
 use App\Models\Penghuni;
+use App\Models\FotoKamar;
 
 use Illuminate\Support\Facades\Hash;
 
@@ -63,6 +64,22 @@ class DatabaseSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
+        | FOTO KAMAR
+        |--------------------------------------------------------------------------
+        */
+
+        FotoKamar::create([
+            'kamar_id' => $kamar1->id,
+            'foto' => 'kamar/kamar1.jpg'
+        ]);
+
+        FotoKamar::create([
+            'kamar_id' => $kamar2->id,
+            'foto' => 'kamar/kamar2.jpg'
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
         | PENGHUNI
         |--------------------------------------------------------------------------
         */
@@ -70,6 +87,7 @@ class DatabaseSeeder extends Seeder
         $penghuni = Penghuni::create([
             'nama'      => 'Budi',
             'no_hp'  => '08123456789',
+            'status' => 'aktif',
             'kamar_id'  => $kamar1->id
         ]);
 

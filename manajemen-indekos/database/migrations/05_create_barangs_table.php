@@ -16,18 +16,17 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('kamar_id')
-                  ->constrained('kamar')
-                  ->cascadeOnDelete();
+                    ->nullable()
+                    ->constrained('kamar')
+                    ->nullOnDelete();
 
             $table->string('nama_barang');
 
-            $table->integer('jumlah')
-                  ->default(1);
+            $table->string('lokasi')
+                    ->nullable();
 
-            $table->enum('kondisi', [
-                'baik',
-                'rusak'
-            ])->default('baik');
+            $table->string('foto_barang')
+                    ->nullable();
 
             $table->text('keterangan')
                   ->nullable();
